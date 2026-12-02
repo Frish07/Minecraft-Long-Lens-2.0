@@ -1,0 +1,6 @@
+entity.long_legs.name=Длинноногий Стив
+longlegs.command.usage=/longlegs <status|spawn [watch|chase]|clear>
+longlegs.command.player=Эта подкоманда доступна только игроку.
+longlegs.command.spawned=Наблюдатель уже здесь.
+longlegs.command.no_space=Рядом нет безопасного загруженного места с четырьмя блоками свободного пространства.
+longlegs.command.cleared=Ближайшие наблюдатели удалены.

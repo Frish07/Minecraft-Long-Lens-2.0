@@ -1,0 +1,14 @@
+[
+  {
+    "modid": "longlegs",
+    "name": "Long Legs 2.0",
+    "description": "A four-block-tall watcher. Encounters begin on the second day. Your world survives the encounter.",
+    "version": "${version}",
+    "mcversion": "1.12.2",
+    "url": "https://github.com/Frish07/Minecraft-Long-Lens-2.0",
+    "authorList": ["Frish07"],
+    "credits": "Original long_legs.png skin supplied by Frish07.",
+    "screenshots": [],
+    "dependencies": []
+  }
+]

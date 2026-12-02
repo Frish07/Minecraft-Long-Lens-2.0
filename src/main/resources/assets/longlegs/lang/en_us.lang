@@ -1,0 +1,6 @@
+entity.long_legs.name=Long Legs Steve
+longlegs.command.usage=/longlegs <status|spawn [watch|chase]|clear>
+longlegs.command.player=This subcommand needs a player.
+longlegs.command.spawned=The watcher is here.
+longlegs.command.no_space=No safe, loaded location with four blocks of headroom nearby.
+longlegs.command.cleared=Nearby watchers removed.

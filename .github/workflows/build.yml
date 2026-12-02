@@ -1,0 +1,20 @@
+name: Build Forge 1.12.2 mod
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '8'
+      - run: chmod +x gradlew
+      - run: ./gradlew --no-daemon build
+      - uses: actions/upload-artifact@v4
+        with:
+          name: longlegs-forge-1.12.2
+          path: build/libs/longlegs-1.12.2-2.0.0.jar
+          if-no-files-found: error

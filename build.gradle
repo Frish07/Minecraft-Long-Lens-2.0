@@ -1,0 +1,70 @@
+buildscript {
+    repositories {
+        maven { url = 'https://maven.minecraftforge.net/' }
+        mavenCentral()
+    }
+    dependencies { classpath 'net.minecraftforge.gradle:ForgeGradle:5.1.77' }
+}
+apply plugin: 'net.minecraftforge.gradle'
+apply plugin: 'eclipse'
+
+version = '2.0.0'
+group = 'io.github.frish07.longlegs'
+archivesBaseName = 'longlegs-1.12.2'
+sourceCompatibility = targetCompatibility = '1.8'
+
+minecraft {
+    mappings channel: 'stable', version: '39-1.12'
+    runs {
+        client {
+            workingDirectory project.file('run')
+            mods { longlegs { source sourceSets.main } }
+        }
+        server {
+            workingDirectory project.file('run/server')
+            args 'nogui'
+            mods { longlegs { source sourceSets.main } }
+        }
+    }
+}
+
+repositories { mavenCentral() }
+configurations { legacyForgeRuntime }
+dependencies {
+    minecraft 'net.minecraftforge:forge:1.12.2-14.23.5.2860'
+    legacyForgeRuntime('net.minecraftforge:forge:1.12.2-14.23.5.2860:universal') { transitive = false }
+    testImplementation 'junit:junit:4.13.2'
+}
+
+// ForgeGradle's merged 1.12 compile jar contains MergeTool's Side.BUKKIT stub.
+// Put the original, two-sided Forge enum first ONLY in development launches.
+// The shipped mod jar never contains Forge classes. See ForgeGradle issue #748.
+def legacySide = tasks.register('prepareLegacySide', Jar) {
+    archiveFileName = 'forge-side-runtime.jar'
+    destinationDirectory = layout.buildDirectory.dir('legacy-runtime')
+    from { zipTree(configurations.legacyForgeRuntime.singleFile) }
+    include 'net/minecraftforge/fml/relauncher/Side.class'
+}
+tasks.withType(JavaExec).configureEach {
+    if (name == 'runClient' || name == 'runServer') {
+        dependsOn legacySide
+        doFirst { classpath = files(legacySide.get().archiveFile) + classpath }
+    }
+}
+
+tasks.withType(JavaCompile) { options.encoding = 'UTF-8' }
+processResources {
+    inputs.property 'version', project.version
+    filesMatching('mcmod.info') { expand 'version': project.version }
+}
+jar {
+    manifest {
+        attributes 'Specification-Title': 'Long Legs 2.0',
+                   'Specification-Vendor': 'Frish07',
+                   'Specification-Version': '2',
+                   'Implementation-Title': 'Long Legs 2.0',
+                   'Implementation-Version': project.version,
+                   'Implementation-Vendor': 'Frish07'
+    }
+}
+jar.finalizedBy('reobfJar')
